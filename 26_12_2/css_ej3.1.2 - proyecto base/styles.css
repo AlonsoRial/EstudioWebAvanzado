@@ -1,0 +1,195 @@
+/* =========================================================
+   3.1 Ejercicio - posicionamiento, visuales y Flexbox
+   ========================================================= */
+
+@layer reset, base, hud;
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+}
+
+@layer base {
+  body {
+    min-height: 100dvh;
+    background-color: #020617;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow: hidden;
+  }
+
+  .game-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    /* TODO 1: Mantén la proporción 16:9 con aspect-ratio y oculta desbordamientos */
+    
+    aspect-ratio: 16/9;
+    overflow: hidden;
+
+    background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+    border: 2px solid #334155;
+    border-radius: 12px;
+  }
+
+  .game-canvas-mock {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(148 163 184 / 0.25);
+    font-weight: 800;
+    letter-spacing: 0.15em;
+  }
+}
+
+@layer hud {
+  .hud-overlay {
+    /* TODO 2: Superpón esta capa cubriendo todo .game-viewport usando position: absolute e inset: 0.
+       Asegúrate de que los clics atraviesen el contenedor vacío (pointer-events: none),
+       y organiza .hud-top arriba y .hud-bottom abajo con Flexbox en columna (justify-content: space-between). */
+    padding: 1.25rem;
+    display: flex;
+    inset:  0;
+    pointer-events: none;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hud-top {
+    /* TODO 3: Distribuye los 3 bloques (player-status, match-timer, hud-actions) 
+       en una fila horizontal alineada al centro verticalmente y separada con justify-content: space-between */
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+  }
+
+  .player-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgb(15 23 42 / 0.8);
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid rgb(56 189 248 / 0.3);
+    /* Sombra interior sutil (inset) para efecto cristal/panel */
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 16px rgb(0 0 0 / 0.4);
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0; /* Evita que Flexbox aplaste el avatar */
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+  }
+
+  .bars-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 150px;
+  }
+
+  .player-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    /* TODO 4: Trunca el nombre largo con puntos suspensivos (...) usando 
+       white-space, overflow y text-overflow */
+       overflow: hidden;
+       text-overflow: ellipsis;
+       white-space: nowrap;
+  }
+
+  .bar {
+    height: 8px;
+    background: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar.hp .fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f87171); }
+  .bar.mp .fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+  .match-timer {
+    background: rgb(15 23 42 / 0.85);
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .currency {
+    background: rgb(15 23 42 / 0.85);
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid rgb(250 204 21 / 0.4);
+    color: #facc15;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  /* Uso de currentColor: el icono hereda automáticamente el color amarillo del padre */
+  .coin-icon {
+    color: currentColor;
+  }
+
+  .btn-pause {
+    /* TODO 5: Reactiva los clics en el botón (pointer-events: auto), 
+       dale tamaño cuadrado (40x40px), cursor pointer y estados :hover / :focus-visible */
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     RETO 4 (avanzado):
+     1. Centra .hud-bottom horizontalmente con Flexbox.
+     2. Crea un dial de enfriamiento circular (cooldown al 65%) en .cooldown-radial 
+        usando conic-gradient() y position: absolute; inset: 0;
+     3. Asegúrate de que la letra "Q" quede POR ENCIMA del dial oscuro usando 
+        un contexto de apilamiento limpio (position: relative; z-index: 1;).
+     4. Extra: Añade un segundo .skill-slot y prueba a invertir su orden visual 
+        con la propiedad order, comprobando con la tecla Tab cómo afecta al foco.
+     ========================================================= */
+  .hud-bottom {
+    display: flex;
+  }
+
+  .skill-slot {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    overflow: hidden;
+  }
+}

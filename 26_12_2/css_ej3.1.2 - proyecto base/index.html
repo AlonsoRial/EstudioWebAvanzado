@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>CSS - 3.1. Ejercicio - HUD Superior con Flexbox y Posicionamiento</title>
+</head>
+<body>
+<main class="game-viewport">
+    <!-- Fondo simulado del canvas del juego -->
+    <div class="game-canvas-mock" aria-hidden="true">
+      <span>VIEWPORT DE JUEGO (16:9)</span>
+    </div>
+
+    <!-- Capa HUD superpuesta -->
+    <div class="hud-overlay">
+      <header class="hud-top">
+        <!-- Bloque Izquierdo: Avatar + Barras de Estado -->
+        <div class="player-status">
+          <div class="avatar">🛡️</div>
+          <div class="bars-stack">
+            <span class="player-name" title="Comandante Condemor de la Guardia Estelar">
+              Comandante Condemor de la Guardia Estelar
+            </span>
+            <div class="bar hp"><div class="fill" style="width: 78%;"></div></div>
+            <div class="bar mp"><div class="fill" style="width: 45%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Bloque Central: Temporizador de Partida -->
+        <div class="match-timer">02:45</div>
+
+        <!-- Bloque Derecho: Recursos + Botón de Pausa -->
+        <div class="hud-actions">
+          <div class="currency">
+            <span class="coin-icon">●</span> 1,450
+          </div>
+          <button class="btn-pause" type="button" aria-label="Pausar partida">❚❚</button>
+        </div>
+      </header>
+
+      <!-- Barra inferior para el Reto 4 (Alumnos aventajados) -->
+      <footer class="hud-bottom">
+        <div class="skill-slot" data-key="Q">
+          <div class="cooldown-radial"></div>
+          <span>Q</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
